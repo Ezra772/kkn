@@ -24,12 +24,12 @@ interface AdminLayoutProps {
 }
 
 const menuItems = [
-    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
-    { href: '/admin/activities', label: 'Kegiatan KKN', icon: CalendarDays, exact: false },
-    { href: '/admin/categories', label: 'Kategori Program', icon: Tags, exact: false },
-    { href: '/admin/galleries', label: 'Galeri Foto', icon: Images, exact: false },
-    { href: '/admin/users', label: 'Pengguna & Role', icon: Users, exact: false },
-    { href: '/admin/settings', label: 'Pengaturan Situs', icon: Settings, exact: false },
+    { href: '/kkn/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+    { href: '/kkn/admin/activities', label: 'Kegiatan KKN', icon: CalendarDays, exact: false },
+    { href: '/kkn/admin/categories', label: 'Kategori Program', icon: Tags, exact: false },
+    { href: '/kkn/admin/galleries', label: 'Galeri Foto', icon: Images, exact: false },
+    { href: '/kkn/admin/users', label: 'Pengguna & Role', icon: Users, exact: false },
+    { href: '/kkn/admin/settings', label: 'Pengaturan Situs', icon: Settings, exact: false },
 ];
 
 export default function AdminLayout({ title, children }: AdminLayoutProps) {
@@ -103,7 +103,7 @@ export default function AdminLayout({ title, children }: AdminLayoutProps) {
                 )}
 
                 <Link
-                    href="/admin/logout"
+                    href="/kkn/admin/logout"
                     method="post"
                     as="button"
                     className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-stone-200 transition hover:border-rose-500/40 hover:bg-rose-500/15 hover:text-rose-200"
@@ -165,7 +165,7 @@ export default function AdminLayout({ title, children }: AdminLayoutProps) {
                     </div>
 
                     <Link
-                        href="/admin/activities/create"
+                        href="/kkn/admin/activities/create"
                         className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
                     >
                         <Plus className="h-3.5 w-3.5" />

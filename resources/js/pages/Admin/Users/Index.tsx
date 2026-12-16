@@ -33,7 +33,7 @@ export default function Index({ users }: UsersIndexProps) {
 
     const handleCreate = (event: FormEvent) => {
         event.preventDefault();
-        createForm.post('/admin/users', {
+        createForm.post('/kkn/admin/users', {
             preserveScroll: true,
             onSuccess: () => createForm.reset('name', 'email', 'password'),
         });
@@ -52,19 +52,19 @@ export default function Index({ users }: UsersIndexProps) {
     const handleEdit = (event: FormEvent) => {
         event.preventDefault();
         if (!editing) return;
-        editForm.patch(`/admin/users/${editing.id}`, {
+        editForm.patch(`/kkn/admin/users/${editing.id}`, {
             preserveScroll: true,
             onSuccess: () => setEditing(null),
         });
     };
 
     const handleQuickRoleChange = (user: AdminUserRow, nextRole: string) => {
-        router.patch(`/admin/users/${user.id}`, { role: nextRole }, { preserveScroll: true });
+        router.patch(`/kkn/admin/users/${user.id}`, { role: nextRole }, { preserveScroll: true });
     };
 
     const handleDelete = (user: AdminUserRow) => {
         if (!window.confirm(`Hapus akun "${user.name}" (${user.email})?`)) return;
-        router.delete(`/admin/users/${user.id}`, { preserveScroll: true });
+        router.delete(`/kkn/admin/users/${user.id}`, { preserveScroll: true });
     };
 
     return (

@@ -33,7 +33,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
         if (nextStatus) params.status = nextStatus;
         if (nextCat) params.category_id = nextCat;
 
-        router.get('/admin/activities', params, {
+        router.get('/kkn/admin/activities', params, {
             preserveState: true,
             replace: true,
         });
@@ -46,7 +46,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
 
     const handleDelete = (activity: Activity) => {
         if (!window.confirm(`Hapus kegiatan "${activity.title}"?`)) return;
-        router.delete(`/admin/activities/${activity.id}`);
+        router.delete(`/kkn/admin/activities/${activity.id}`);
     };
 
     return (
@@ -103,7 +103,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
                 </form>
 
                 <Link
-                    href="/admin/activities/create"
+                    href="/kkn/admin/activities/create"
                     className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 lg:w-auto"
                 >
                     <Plus className="h-4 w-4" />
@@ -153,7 +153,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
                             <div className="flex items-center gap-1">
                                 {activity.status === 'published' && (
                                     <Link
-                                        href={`/kegiatan/${activity.slug}`}
+                                        href={`/kkn/kegiatan/${activity.slug}`}
                                         title="Lihat di publik"
                                         className="rounded-full p-2 text-slate-500 transition hover:bg-stone-100 hover:text-emerald-700"
                                     >
@@ -161,7 +161,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
                                     </Link>
                                 )}
                                 <Link
-                                    href={`/admin/activities/${activity.id}/edit`}
+                                    href={`/kkn/admin/activities/${activity.id}/edit`}
                                     title="Edit kegiatan"
                                     className="rounded-full p-2 text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-700"
                                 >
@@ -246,7 +246,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
                                         <div className="inline-flex items-center gap-1.5">
                                             {activity.status === 'published' && (
                                                 <Link
-                                                    href={`/kegiatan/${activity.slug}`}
+                                                    href={`/kkn/kegiatan/${activity.slug}`}
                                                     title="Lihat di publik"
                                                     className="rounded-full p-2 text-slate-500 transition hover:bg-stone-100 hover:text-emerald-700"
                                                 >
@@ -254,7 +254,7 @@ export default function Index({ activities, categories, filters }: AdminActiviti
                                                 </Link>
                                             )}
                                             <Link
-                                                href={`/admin/activities/${activity.id}/edit`}
+                                                href={`/kkn/admin/activities/${activity.id}/edit`}
                                                 title="Edit kegiatan"
                                                 className="rounded-full p-2 text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-700"
                                             >

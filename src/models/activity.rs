@@ -98,7 +98,7 @@ pub fn resolve_media_url(path: &str) -> String {
     if path.starts_with('/') || path.starts_with("http://") || path.starts_with("https://") {
         path.to_owned()
     } else {
-        format!("/storage/{path}")
+        format!("/kkn/storage/{path}")
     }
 }
 

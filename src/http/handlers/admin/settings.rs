@@ -82,7 +82,7 @@ pub async fn update(Valid(input): Valid<UpdateSettings>) -> laravel::Result<Redi
         .into_iter()
         .enumerate()
         .map(|(idx, member)| {
-            let fallback_photo = format!("/images/kkn/team-{}.svg", (idx % 6) + 1);
+            let fallback_photo = format!("/kkn/images/kkn/team-{}.svg", (idx % 6) + 1);
             let photo = member
                 .photo
                 .as_deref()

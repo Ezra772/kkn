@@ -18,7 +18,7 @@ export default function About({ siteInfo }: AboutProps) {
             {/* Editorial Banner Header */}
             <section className="relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[400px]">
                 <img
-                    src="/images/kkn/hero-desa.jpg"
+                    src="/kkn/images/kkn/hero-desa.jpg"
                     alt={siteInfo.village_name}
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
@@ -102,7 +102,7 @@ export default function About({ siteInfo }: AboutProps) {
                         <div className="lg:col-span-6">
                             <div className="overflow-hidden rounded-2xl bg-slate-100 shadow-md">
                                 <img
-                                    src="/images/kkn/pengabdian-main.jpg"
+                                    src="/kkn/images/kkn/pengabdian-main.jpg"
                                     alt={siteInfo.village_name}
                                     loading="lazy"
                                     className="aspect-4/3 w-full object-cover"
@@ -177,7 +177,7 @@ export default function About({ siteInfo }: AboutProps) {
                                 className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                             >
                                 <img
-                                    src={member.photo || `/images/kkn/team-${(idx % 6) + 1}.svg`}
+                                    src={member.photo || `/kkn/images/kkn/team-${(idx % 6) + 1}.svg`}
                                     alt={member.name}
                                     loading="lazy"
                                     className="h-16 w-16 shrink-0 rounded-full border border-slate-200 object-cover"

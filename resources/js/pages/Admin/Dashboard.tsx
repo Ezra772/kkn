@@ -49,28 +49,28 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
 
                     <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap">
                         <Link
-                            href="/admin/activities/create"
+                            href="/kkn/admin/activities/create"
                             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-stone-950 shadow-sm transition hover:bg-emerald-50"
                         >
                             <Plus className="h-4 w-4" />
                             <span>Tambah Kegiatan</span>
                         </Link>
                         <Link
-                            href="/admin/galleries"
+                            href="/kkn/admin/galleries"
                             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
                         >
                             <Upload className="h-4 w-4 text-emerald-300" />
                             <span>Unggah Foto</span>
                         </Link>
                         <Link
-                            href="/admin/users"
+                            href="/kkn/admin/users"
                             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
                         >
                             <Users className="h-4 w-4 text-emerald-300" />
                             <span>Pengguna &amp; Role</span>
                         </Link>
                         <Link
-                            href="/admin/settings"
+                            href="/kkn/admin/settings"
                             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
                         >
                             <Settings className="h-4 w-4" />
@@ -138,7 +138,7 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                             <h3 className="text-base font-bold text-slate-900">Kegiatan Terakhir</h3>
                         </div>
                         <Link
-                            href="/admin/activities"
+                            href="/kkn/admin/activities"
                             className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-stone-900 hover:text-stone-900"
                         >
                             <span>Kelola Semua</span>
@@ -167,7 +167,7 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                                         )}
                                         <div className="min-w-0">
                                             <Link
-                                                href={`/admin/activities/${activity.id}/edit`}
+                                                href={`/kkn/admin/activities/${activity.id}/edit`}
                                                 className="block truncate text-sm font-bold text-slate-900 hover:text-emerald-700"
                                             >
                                                 {activity.title}
@@ -190,7 +190,7 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                                             {activity.status === 'published' ? 'Published' : 'Draft'}
                                         </span>
                                         <Link
-                                            href={`/admin/activities/${activity.id}/edit`}
+                                            href={`/kkn/admin/activities/${activity.id}/edit`}
                                             aria-label={`Edit ${activity.title}`}
                                             className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 text-slate-600 transition hover:bg-stone-900 hover:text-white"
                                         >
@@ -214,7 +214,7 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                             <h3 className="text-base font-bold text-slate-900">Foto Terbaru</h3>
                         </div>
                         <Link
-                            href="/admin/galleries"
+                            href="/kkn/admin/galleries"
                             className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-stone-900 hover:text-stone-900"
                         >
                             <span>Kelola Galeri</span>
@@ -227,7 +227,7 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                             {recentGalleries.map((item) => (
                                 <Link
                                     key={item.id}
-                                    href="/admin/galleries"
+                                    href="/kkn/admin/galleries"
                                     className="group relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100"
                                 >
                                     <img

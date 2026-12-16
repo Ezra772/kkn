@@ -55,11 +55,11 @@ export default function Form({ categories, activity }: ActivityFormProps) {
     const submit = (event: FormEvent) => {
         event.preventDefault();
         if (isEdit && activity) {
-            post(`/admin/activities/${activity.id}`, {
+            post(`/kkn/admin/activities/${activity.id}`, {
                 forceFormData: true,
             });
         } else {
-            post('/admin/activities', {
+            post('/kkn/admin/activities', {
                 forceFormData: true,
             });
         }
@@ -69,7 +69,7 @@ export default function Form({ categories, activity }: ActivityFormProps) {
         <AdminLayout title={isEdit ? 'Edit Kegiatan KKN' : 'Tambah Kegiatan KKN'}>
             <div className="mb-6">
                 <Link
-                    href="/admin/activities"
+                    href="/kkn/admin/activities"
                     className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-stone-900 hover:text-slate-900"
                 >
                     <ArrowLeft className="h-3.5 w-3.5" />
@@ -247,7 +247,7 @@ export default function Form({ categories, activity }: ActivityFormProps) {
 
                 <div className="flex flex-col-reverse gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
                     <Link
-                        href="/admin/activities"
+                        href="/kkn/admin/activities"
                         className="inline-flex items-center justify-center rounded-full border border-stone-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-stone-50"
                     >
                         Batal

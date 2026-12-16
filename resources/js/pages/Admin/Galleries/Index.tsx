@@ -50,7 +50,7 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
 
     const submitUpload = (event: FormEvent) => {
         event.preventDefault();
-        uploadForm.post('/admin/galleries', {
+        uploadForm.post('/kkn/admin/galleries', {
             forceFormData: true,
             onSuccess: () => {
                 uploadForm.reset('photos', 'caption');
@@ -71,23 +71,23 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
     const submitEdit = (event: FormEvent) => {
         event.preventDefault();
         if (!editing) return;
-        editForm.patch(`/admin/galleries/${editing.id}`, {
+        editForm.patch(`/kkn/admin/galleries/${editing.id}`, {
             preserveScroll: true,
             onSuccess: () => setEditing(null),
         });
     };
 
     const toggleFeatured = (item: GalleryItem) => {
-        router.patch(`/admin/galleries/${item.id}`, { is_featured: !item.is_featured }, { preserveScroll: true });
+        router.patch(`/kkn/admin/galleries/${item.id}`, { is_featured: !item.is_featured }, { preserveScroll: true });
     };
 
     const handleDelete = (item: GalleryItem) => {
         if (!window.confirm('Hapus foto ini dari galeri?')) return;
-        router.delete(`/admin/galleries/${item.id}`, { preserveScroll: true });
+        router.delete(`/kkn/admin/galleries/${item.id}`, { preserveScroll: true });
     };
 
     const filterByAlbum = (album: string) => {
-        router.get('/admin/galleries', album ? { album } : {}, {
+        router.get('/kkn/admin/galleries', album ? { album } : {}, {
             preserveState: true,
             replace: true,
         });

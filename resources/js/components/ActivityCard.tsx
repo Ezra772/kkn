@@ -10,7 +10,7 @@ interface ActivityCardProps {
 export function ActivityCard({ activity }: ActivityCardProps) {
     return (
         <Link
-            href={`/kegiatan/${activity.slug}`}
+            href={`/kkn/kegiatan/${activity.slug}`}
             prefetch
             className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl bg-stone-900 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
         >

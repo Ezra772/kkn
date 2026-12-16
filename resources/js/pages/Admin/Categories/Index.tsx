@@ -27,7 +27,7 @@ export default function Index({ categories }: CategoriesIndexProps) {
 
     const handleCreate = (event: FormEvent) => {
         event.preventDefault();
-        createForm.post('/admin/categories', {
+        createForm.post('/kkn/admin/categories', {
             preserveScroll: true,
             onSuccess: () => createForm.reset('name'),
         });
@@ -42,7 +42,7 @@ export default function Index({ categories }: CategoriesIndexProps) {
     const handleEdit = (event: FormEvent) => {
         event.preventDefault();
         if (!editing) return;
-        editForm.patch(`/admin/categories/${editing.id}`, {
+        editForm.patch(`/kkn/admin/categories/${editing.id}`, {
             preserveScroll: true,
             onSuccess: () => setEditing(null),
         });
@@ -50,7 +50,7 @@ export default function Index({ categories }: CategoriesIndexProps) {
 
     const handleDelete = (category: CategoryWithCount) => {
         if (!window.confirm(`Hapus kategori "${category.name}"?`)) return;
-        router.delete(`/admin/categories/${category.id}`, { preserveScroll: true });
+        router.delete(`/kkn/admin/categories/${category.id}`, { preserveScroll: true });
     };
 
     return (

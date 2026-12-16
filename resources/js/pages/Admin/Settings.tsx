@@ -32,7 +32,7 @@ export default function Settings({ siteInfo }: SettingsProps) {
                 name: '',
                 division: '',
                 role: '',
-                photo: `/images/kkn/team-${nextIdx}.svg`,
+                photo: `/kkn/images/kkn/team-${nextIdx}.svg`,
             },
         ]);
     };
@@ -51,7 +51,7 @@ export default function Settings({ siteInfo }: SettingsProps) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        put('/admin/settings');
+        put('/kkn/admin/settings');
     };
 
     return (

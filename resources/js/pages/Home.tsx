@@ -39,7 +39,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
             {/* Full-Bleed Atmospheric Hero */}
             <section className="relative flex min-h-[540px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[620px] lg:min-h-[680px]">
                 <img
-                    src="/images/kkn/hero-desa.jpg"
+                    src="/kkn/images/kkn/hero-desa.jpg"
                     alt={siteInfo.village_name}
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
@@ -63,7 +63,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
 
                         <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                             <Link
-                                href="/kegiatan"
+                                href="/kkn/kegiatan"
                                 prefetch
                                 className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-wider text-slate-900 uppercase shadow-lg transition hover:bg-emerald-50 sm:px-6"
                             >
@@ -71,7 +71,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                                 <ArrowRight className="h-4 w-4" />
                             </Link>
                             <Link
-                                href="/galeri"
+                                href="/kkn/galeri"
                                 prefetch
                                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase backdrop-blur-md transition hover:bg-white/20"
                             >
@@ -124,7 +124,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                             </h2>
                         </div>
                         <Link
-                            href="/kegiatan"
+                            href="/kkn/kegiatan"
                             prefetch
                             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 transition hover:text-emerald-600"
                         >
@@ -228,7 +228,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
 
                             <div className="mt-8">
                                 <Link
-                                    href="/galeri"
+                                    href="/kkn/galeri"
                                     prefetch
                                     className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold tracking-wider text-slate-800 uppercase transition hover:border-emerald-600 hover:text-emerald-700"
                                 >
@@ -248,7 +248,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                                     className="group relative block aspect-4/3 w-full overflow-hidden text-left"
                                 >
                                     <img
-                                        src={mainPhoto?.image_url ?? '/images/kkn/pengabdian-main.jpg'}
+                                        src={mainPhoto?.image_url ?? '/kkn/images/kkn/pengabdian-main.jpg'}
                                         alt={mainPhoto?.caption ?? 'Dokumentasi pengabdian KKN'}
                                         loading="lazy"
                                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -326,7 +326,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
 function BentoActivityCard({ activity, className }: { activity: Activity; className?: string }) {
     return (
         <Link
-            href={`/kegiatan/${activity.slug}`}
+            href={`/kkn/kegiatan/${activity.slug}`}
             prefetch
             className={`group relative flex flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 shadow-sm ${className ?? ''}`}
         >

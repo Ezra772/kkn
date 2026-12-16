@@ -62,5 +62,5 @@ pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redir
     auth.logout().await?;
     inertia.clear_history();
 
-    Ok(Redirect::to("/admin/login"))
+    Ok(Redirect::to("/kkn/admin/login"))
 }

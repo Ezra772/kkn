@@ -12,7 +12,7 @@ export default function Login() {
             {/* Editorial Visual Side */}
             <div className="relative hidden overflow-hidden bg-stone-900 lg:col-span-6 lg:flex lg:flex-col lg:justify-between lg:p-12">
                 <img
-                    src="/images/kkn/hero-desa.jpg"
+                    src="/kkn/images/kkn/hero-desa.jpg"
                     alt={site?.village_name ?? 'Desa KKN'}
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
@@ -60,7 +60,7 @@ export default function Login() {
                     </div>
 
                     <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm sm:p-8">
-                        <Form action="/admin/login" method="post" className="space-y-5">
+                        <Form action="/kkn/admin/login" method="post" className="space-y-5">
                             {({ errors, processing }) => (
                                 <>
                                     <div>

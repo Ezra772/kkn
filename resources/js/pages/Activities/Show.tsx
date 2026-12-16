@@ -41,7 +41,7 @@ export default function Show({ activity, relatedActivities }: ShowProps) {
             {/* Full-Bleed Article Hero */}
             <section className="relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[460px]">
                 <img
-                    src={activity.cover_url ?? '/images/kkn/hero-desa.jpg'}
+                    src={activity.cover_url ?? '/kkn/images/kkn/hero-desa.jpg'}
                     alt={activity.title}
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
@@ -49,7 +49,7 @@ export default function Show({ activity, relatedActivities }: ShowProps) {
 
                 <div className="relative z-10 mx-auto w-full max-w-4xl px-4 pt-24 pb-8 sm:px-6 sm:pt-36 sm:pb-12 lg:px-8">
                     <Link
-                        href="/kegiatan"
+                        href="/kkn/kegiatan"
                         prefetch
                         className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
                     >

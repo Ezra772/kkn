@@ -19,7 +19,7 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
     const activeAlbum = filters.album ?? '';
 
     const selectAlbum = (album: string) => {
-        router.get('/galeri', album ? { album } : {}, { preserveState: true, replace: true });
+        router.get('/kkn/galeri', album ? { album } : {}, { preserveState: true, replace: true });
     };
 
     return (
@@ -27,7 +27,7 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
             {/* Editorial Banner Header */}
             <section className="relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[380px]">
                 <img
-                    src="/images/kkn/pengabdian-main.jpg"
+                    src="/kkn/images/kkn/pengabdian-main.jpg"
                     alt="Galeri Kebersamaan KKN"
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />

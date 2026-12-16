@@ -11,8 +11,8 @@ interface PublicLayoutProps {
 
 const navItems = [
     { href: '/', label: 'Beranda' },
-    { href: '/kegiatan', label: 'Kegiatan' },
-    { href: '/galeri', label: 'Galeri' },
+    { href: '/kkn/kegiatan', label: 'Kegiatan' },
+    { href: '/kkn/galeri', label: 'Galeri' },
     { href: '/tentang', label: 'Tentang Kami' },
 ];
 
@@ -91,7 +91,7 @@ export default function PublicLayout({ children, transparentHeader = false }: Pu
 
                     <div className="flex items-center gap-2">
                         <Link
-                            href={isAdminUser ? '/admin' : '/admin/login'}
+                            href={isAdminUser ? '/kkn/admin' : '/kkn/admin/login'}
                             className={`hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition md:inline-flex ${
                                 transparentHeader
                                     ? 'border border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
@@ -151,7 +151,7 @@ export default function PublicLayout({ children, transparentHeader = false }: Pu
                                 );
                             })}
                             <Link
-                                href={isAdminUser ? '/admin' : '/admin/login'}
+                                href={isAdminUser ? '/kkn/admin' : '/kkn/admin/login'}
                                 onClick={() => setMobileOpen(false)}
                                 className="mt-1 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                             >
@@ -197,7 +197,7 @@ export default function PublicLayout({ children, transparentHeader = false }: Pu
                                     {item.label}
                                 </Link>
                             ))}
-                            <Link href="/admin" className="text-stone-400 transition hover:text-emerald-400">
+                            <Link href="/kkn/admin" className="text-stone-400 transition hover:text-emerald-400">
                                 Panel Admin
                             </Link>
                         </div>

@@ -25,7 +25,7 @@ export default function Index({ activities, categories, filters }: ActivitiesInd
         if (nextQ.trim()) params.q = nextQ.trim();
         if (nextCategory) params.category = nextCategory;
 
-        router.get('/kegiatan', params, {
+        router.get('/kkn/kegiatan', params, {
             preserveState: true,
             replace: true,
         });
@@ -41,7 +41,7 @@ export default function Index({ activities, categories, filters }: ActivitiesInd
             {/* Editorial Banner Header */}
             <section className="relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[380px]">
                 <img
-                    src="/images/kkn/activity-lingkungan.jpg"
+                    src="/kkn/images/kkn/activity-lingkungan.jpg"
                     alt="Kegiatan KKN bersama warga"
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
