@@ -16,7 +16,7 @@ export default function About({ siteInfo }: AboutProps) {
     return (
         <PublicLayout transparentHeader>
             {/* Editorial Banner Header */}
-            <section className="relative flex min-h-[380px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[430px]">
+            <section className="relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[400px]">
                 <img
                     src="/images/kkn/hero-desa.jpg"
                     alt={siteInfo.village_name}
@@ -25,7 +25,7 @@ export default function About({ siteInfo }: AboutProps) {
                 <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/55 to-stone-950/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-transparent to-stone-950/55" />
 
-                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-24 pb-8 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8">
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
                         <MapPin className="h-3.5 w-3.5 text-emerald-300" />
                         <span>{siteInfo.village_name}</span>

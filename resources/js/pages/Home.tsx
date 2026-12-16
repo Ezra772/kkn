@@ -37,7 +37,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
     return (
         <PublicLayout transparentHeader>
             {/* Full-Bleed Atmospheric Hero */}
-            <section className="relative flex min-h-[600px] flex-col justify-end overflow-hidden bg-stone-900 lg:min-h-[680px]">
+            <section className="relative flex min-h-[540px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[620px] lg:min-h-[680px]">
                 <img
                     src="/images/kkn/hero-desa.jpg"
                     alt={siteInfo.village_name}
@@ -46,26 +46,26 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                 <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/45 to-stone-950/20" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-stone-950/55" />
 
-                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-32 pb-12 sm:px-6 sm:pt-40 sm:pb-14 lg:px-8">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-36 sm:pb-14 lg:px-8">
                     <div className="max-w-2xl">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md">
-                            <MapPin className="h-3.5 w-3.5 text-emerald-300" />
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md sm:px-4 sm:py-1.5">
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
                             <span>{siteInfo.village_name}</span>
                         </span>
 
-                        <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.08] lg:text-6xl">
+                        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-6xl">
                             {siteInfo.kkn_name}
                         </h1>
 
-                        <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-200 sm:text-base">
+                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-200 sm:mt-4 sm:text-base">
                             {siteInfo.about_theme}
                         </p>
 
-                        <div className="mt-7 flex flex-wrap items-center gap-3">
+                        <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                             <Link
                                 href="/kegiatan"
                                 prefetch
-                                className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-xs font-bold tracking-wider text-slate-900 uppercase shadow-lg transition hover:bg-emerald-50"
+                                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-wider text-slate-900 uppercase shadow-lg transition hover:bg-emerald-50 sm:px-6"
                             >
                                 <span>Jelajahi Kegiatan</span>
                                 <ArrowRight className="h-4 w-4" />
@@ -73,14 +73,14 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                             <Link
                                 href="/galeri"
                                 prefetch
-                                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase backdrop-blur-md transition hover:bg-white/20"
+                                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase backdrop-blur-md transition hover:bg-white/20"
                             >
                                 <span>Galeri Foto</span>
                             </Link>
                         </div>
                     </div>
 
-                    <div className="mt-14 flex flex-col justify-between gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-end">
+                    <div className="mt-10 flex flex-col justify-between gap-6 border-t border-white/15 pt-5 sm:mt-14 sm:flex-row sm:items-end sm:pt-6">
                         <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
                             <div className="flex items-start gap-3">
                                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md">
@@ -138,7 +138,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                             {bentoActivities[0] && (
                                 <BentoActivityCard
                                     activity={bentoActivities[0]}
-                                    className="min-h-[360px] lg:col-span-5 lg:min-h-[480px]"
+                                    className="min-h-[260px] sm:min-h-[340px] lg:col-span-5 lg:min-h-[480px]"
                                 />
                             )}
 
@@ -239,7 +239,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                         </div>
 
                         <div className="lg:col-span-7">
-                            <div className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-md">
+                            <div className="relative overflow-hidden rounded-2xl bg-slate-100 p-0 shadow-md sm:p-0">
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -257,13 +257,13 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                                 </button>
 
                                 {thumbPhotos.length > 0 && (
-                                    <div className="absolute inset-x-4 bottom-4 grid grid-cols-2 gap-3 sm:inset-x-6 sm:bottom-6 sm:gap-4">
+                                    <div className="grid grid-cols-2 gap-3 bg-white p-3 sm:absolute sm:inset-x-6 sm:bottom-6 sm:gap-4 sm:bg-transparent sm:p-0">
                                         {thumbPhotos.map((photo, idx) => (
                                             <button
                                                 key={photo.id}
                                                 type="button"
                                                 onClick={() => setLightboxIndex(idx + 1)}
-                                                className="group relative aspect-16/10 overflow-hidden rounded-xl border-2 border-white/80 bg-slate-900 shadow-lg"
+                                                className="group relative aspect-16/10 overflow-hidden rounded-xl border-2 border-white/90 bg-slate-900 shadow-md sm:shadow-lg"
                                             >
                                                 <img
                                                     src={photo.image_url}
@@ -272,7 +272,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                                                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                                 />
                                                 <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20 transition group-hover:bg-slate-950/35">
-                                                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow">
+                                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow sm:h-9 sm:w-9">
                                                         <Expand className="h-4 w-4" />
                                                     </span>
                                                 </div>

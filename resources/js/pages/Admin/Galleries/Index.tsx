@@ -118,7 +118,7 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
                             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-stone-900 text-white">
                                 <Upload className="h-5 w-5" />
                             </span>
-                            <span className="mt-3 text-sm font-bold text-slate-800">
+                            <span className="mt-3 max-w-full break-words text-sm font-bold text-slate-800">
                                 {uploadForm.data.photos.length > 0
                                     ? `${uploadForm.data.photos.length} foto dipilih (${uploadForm.data.photos.map((f) => f.name).join(', ')})`
                                     : 'Klik untuk memilih beberapa foto sekaligus'}
@@ -219,11 +219,11 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
             </form>
 
             {/* Filter Album */}
-            <div className="mb-6 flex flex-wrap items-center gap-2">
+            <div className="mb-6 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 <button
                     type="button"
                     onClick={() => filterByAlbum('')}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                    className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                         activeAlbum === ''
                             ? 'bg-stone-900 text-white shadow-xs'
                             : 'border border-stone-200 bg-white text-slate-600 hover:border-stone-400'
@@ -236,7 +236,7 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
                         key={album}
                         type="button"
                         onClick={() => filterByAlbum(album)}
-                        className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                        className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                             activeAlbum === album
                                 ? 'bg-stone-900 text-white shadow-xs'
                                 : 'border border-stone-200 bg-white text-slate-600 hover:border-stone-400'
@@ -287,7 +287,7 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
                                 )}
                             </div>
 
-                            <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
                                 <button
                                     type="button"
                                     onClick={() => toggleFeatured(item)}
@@ -340,7 +340,7 @@ export default function Index({ galleries, albums, filters }: AdminGalleriesInde
                 >
                     <form
                         onSubmit={submitEdit}
-                        className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl"
+                        className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
                     >
                         <div className="flex items-center justify-between">
                             <h3 className="text-base font-bold text-slate-900">Edit Info Foto</h3>

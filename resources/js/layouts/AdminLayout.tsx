@@ -46,7 +46,7 @@ export default function AdminLayout({ title, children }: AdminLayoutProps) {
     };
 
     const sidebarContent = (
-        <div className="flex h-full flex-col justify-between bg-[#141210] text-stone-300">
+        <div className="flex h-full flex-col justify-between overflow-y-auto bg-[#141210] text-stone-300">
             <div>
                 <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm">
@@ -116,7 +116,7 @@ export default function AdminLayout({ title, children }: AdminLayoutProps) {
     );
 
     return (
-        <div className="flex min-h-screen bg-stone-50 text-slate-900">
+        <div className="flex min-h-screen overflow-x-clip bg-stone-50 text-slate-900">
             <aside className="hidden w-64 shrink-0 bg-[#141210] lg:block">
                 <div className="sticky top-0 h-screen">{sidebarContent}</div>
             </aside>

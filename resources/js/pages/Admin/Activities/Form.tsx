@@ -245,17 +245,17 @@ export default function Form({ categories, activity }: ActivityFormProps) {
                     </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-stone-100 pt-6">
+                <div className="flex flex-col-reverse gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
                     <Link
                         href="/admin/activities"
-                        className="rounded-full border border-stone-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-stone-50"
+                        className="inline-flex items-center justify-center rounded-full border border-stone-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-stone-50"
                     >
                         Batal
                     </Link>
                     <button
                         type="submit"
                         disabled={processing}
-                        className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-xs transition hover:bg-emerald-700 disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-xs transition hover:bg-emerald-700 disabled:opacity-60"
                     >
                         <Save className="h-4 w-4" />
                         <span>{processing ? 'Menyimpan...' : isEdit ? 'Simpan Perubahan' : 'Simpan Kegiatan'}</span>

@@ -39,7 +39,7 @@ export default function Index({ activities, categories, filters }: ActivitiesInd
     return (
         <PublicLayout transparentHeader>
             {/* Editorial Banner Header */}
-            <section className="relative flex min-h-[360px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[410px]">
+            <section className="relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[380px]">
                 <img
                     src="/images/kkn/activity-lingkungan.jpg"
                     alt="Kegiatan KKN bersama warga"
@@ -48,7 +48,7 @@ export default function Index({ activities, categories, filters }: ActivitiesInd
                 <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/55 to-stone-950/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-transparent to-stone-950/55" />
 
-                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-24 pb-8 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8">
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
                         Program Kerja &amp; Pengabdian
                     </span>
@@ -81,15 +81,15 @@ export default function Index({ activities, categories, filters }: ActivitiesInd
                             </button>
                         </form>
 
-                        <div className="flex flex-wrap items-center gap-2">
-                            <span className="mr-1 hidden items-center gap-1.5 text-xs font-semibold text-slate-400 sm:inline-flex">
+                        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+                            <span className="mr-1 hidden shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-400 sm:inline-flex">
                                 <SlidersHorizontal className="h-3.5 w-3.5" />
                                 <span>Kategori:</span>
                             </span>
                             <button
                                 type="button"
                                 onClick={() => applyFilter(search, '')}
-                                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                                     activeCategory === ''
                                         ? 'bg-slate-900 text-white shadow-sm'
                                         : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900'
@@ -102,7 +102,7 @@ export default function Index({ activities, categories, filters }: ActivitiesInd
                                     key={category.id}
                                     type="button"
                                     onClick={() => applyFilter(search, category.slug)}
-                                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                                    className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                                         activeCategory === category.slug
                                             ? 'bg-slate-900 text-white shadow-sm'
                                             : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900'

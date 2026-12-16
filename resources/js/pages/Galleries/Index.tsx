@@ -25,7 +25,7 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
     return (
         <PublicLayout transparentHeader>
             {/* Editorial Banner Header */}
-            <section className="relative flex min-h-[360px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[410px]">
+            <section className="relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[380px]">
                 <img
                     src="/images/kkn/pengabdian-main.jpg"
                     alt="Galeri Kebersamaan KKN"
@@ -34,7 +34,7 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
                 <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/55 to-stone-950/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-transparent to-stone-950/55" />
 
-                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-24 pb-8 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8">
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
                         <Camera className="h-3.5 w-3.5 text-emerald-300" />
                         <span>Arsip Dokumentasi Visual</span>
@@ -51,12 +51,12 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
 
             {/* Album Filter Pills */}
             <section className="border-b border-slate-200/80 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
-                    <div className="flex flex-wrap items-center gap-2">
+                <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5 lg:px-8">
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                         <button
                             type="button"
                             onClick={() => selectAlbum('')}
-                            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                            className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                                 activeAlbum === ''
                                     ? 'bg-slate-900 text-white shadow-sm'
                                     : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900'
@@ -69,7 +69,7 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
                                 key={album}
                                 type="button"
                                 onClick={() => selectAlbum(album)}
-                                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                                     activeAlbum === album
                                         ? 'bg-slate-900 text-white shadow-sm'
                                         : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900'
@@ -80,7 +80,9 @@ export default function Index({ galleries, albums, filters }: GalleriesIndexProp
                         ))}
                     </div>
 
-                    <span className="text-xs font-medium text-slate-500">{galleries.length} foto terdokumentasi</span>
+                    <span className="shrink-0 text-xs font-medium text-slate-500">
+                        {galleries.length} foto terdokumentasi
+                    </span>
                 </div>
             </section>
 

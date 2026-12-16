@@ -219,9 +219,9 @@ export default function Settings({ siteInfo }: SettingsProps) {
                         {data.team_members.map((member, idx) => (
                             <div
                                 key={idx}
-                                className="grid items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50/70 p-4 sm:grid-cols-12"
+                                className="grid items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50/70 p-4 sm:grid-cols-2 md:grid-cols-12"
                             >
-                                <div className="sm:col-span-3">
+                                <div className="md:col-span-3">
                                     <input
                                         type="text"
                                         placeholder="Nama lengkap"
@@ -230,7 +230,7 @@ export default function Settings({ siteInfo }: SettingsProps) {
                                         className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
                                     />
                                 </div>
-                                <div className="sm:col-span-3">
+                                <div className="md:col-span-3">
                                     <input
                                         type="text"
                                         placeholder="Divisi (mis. Divisi Pendidikan)"
@@ -239,7 +239,7 @@ export default function Settings({ siteInfo }: SettingsProps) {
                                         className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
                                     />
                                 </div>
-                                <div className="sm:col-span-3">
+                                <div className="md:col-span-3">
                                     <input
                                         type="text"
                                         placeholder="Prodi / Peran"
@@ -248,7 +248,7 @@ export default function Settings({ siteInfo }: SettingsProps) {
                                         className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
                                     />
                                 </div>
-                                <div className="sm:col-span-2">
+                                <div className="md:col-span-2">
                                     <input
                                         type="text"
                                         placeholder="URL foto (opsional)"
@@ -257,14 +257,15 @@ export default function Settings({ siteInfo }: SettingsProps) {
                                         className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none"
                                     />
                                 </div>
-                                <div className="flex justify-end sm:col-span-1">
+                                <div className="flex justify-end sm:col-span-2 md:col-span-1">
                                     <button
                                         type="button"
                                         onClick={() => removeMember(idx)}
                                         aria-label="Hapus anggota"
-                                        className="rounded-full p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 md:p-2"
                                     >
                                         <Trash2 className="h-4 w-4" />
+                                        <span className="md:hidden">Hapus</span>
                                     </button>
                                 </div>
                             </div>
@@ -276,7 +277,7 @@ export default function Settings({ siteInfo }: SettingsProps) {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-7 py-3 text-xs font-bold tracking-wider text-white uppercase shadow-sm transition hover:bg-emerald-700 disabled:opacity-60"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-7 py-3 text-xs font-bold tracking-wider text-white uppercase shadow-sm transition hover:bg-emerald-700 disabled:opacity-60 sm:w-auto"
                     >
                         <Save className="h-4 w-4" />
                         <span>{processing ? 'Menyimpan...' : 'Simpan Semua Pengaturan'}</span>

@@ -154,33 +154,109 @@ export default function Index({ users }: UsersIndexProps) {
                         >
                             Role Akses
                         </label>
-                        <div className="mt-1.5 flex gap-2">
-                            <select
-                                id="user-role"
-                                value={createForm.data.role}
-                                onChange={(e) => createForm.setData('role', e.target.value)}
-                                className="flex-1 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
-                            >
-                                <option value="admin">Admin</option>
-                                <option value="member">Member</option>
-                            </select>
-                            <button
-                                type="submit"
-                                disabled={createForm.processing}
-                                className="shrink-0 rounded-full bg-stone-900 px-5 py-2 text-xs font-bold tracking-wider text-white uppercase shadow-xs transition hover:bg-emerald-700 disabled:opacity-60"
-                            >
-                                {createForm.processing ? '...' : 'Tambah'}
-                            </button>
-                        </div>
+                        <select
+                            id="user-role"
+                            value={createForm.data.role}
+                            onChange={(e) => createForm.setData('role', e.target.value)}
+                            className="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        >
+                            <option value="admin">Admin</option>
+                            <option value="member">Member</option>
+                        </select>
                         {createForm.errors.role && (
                             <p className="mt-1 text-xs text-rose-600">{createForm.errors.role}</p>
                         )}
                     </div>
                 </div>
+
+                <div className="mt-4 flex justify-end">
+                    <button
+                        type="submit"
+                        disabled={createForm.processing}
+                        className="w-full rounded-full bg-stone-900 px-6 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-xs transition hover:bg-emerald-700 disabled:opacity-60 sm:w-auto"
+                    >
+                        {createForm.processing ? 'Menambahkan...' : 'Tambah Akun'}
+                    </button>
+                </div>
             </form>
 
-            {/* Daftar Pengguna */}
-            <div className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-xs">
+            {/* Mobile Card List */}
+            <div className="space-y-3 md:hidden">
+                {users.map((user) => {
+                    const isSelf = currentUser?.id === user.id;
+                    const isAdmin = user.role === 'admin';
+                    return (
+                        <div key={user.id} className="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-xs">
+                            <div className="flex items-center gap-3">
+                                <span
+                                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                                        isAdmin ? 'bg-stone-900 text-emerald-400' : 'bg-stone-100 text-slate-500'
+                                    }`}
+                                >
+                                    {isAdmin ? <Shield className="h-4 w-4" /> : <ShieldAlert className="h-4 w-4" />}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-2 font-bold text-slate-900">
+                                        <span className="truncate">{user.name}</span>
+                                        {isSelf && (
+                                            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                                                Akun Anda
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="truncate text-xs text-slate-500">{user.email}</div>
+                                </div>
+                            </div>
+
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
+                                {isSelf ? (
+                                    <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                        Admin
+                                    </span>
+                                ) : (
+                                    <select
+                                        value={user.role}
+                                        aria-label={`Ubah role ${user.name}`}
+                                        onChange={(e) => handleQuickRoleChange(user, e.target.value)}
+                                        className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold focus:outline-none ${
+                                            isAdmin
+                                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                                : 'border-stone-200 bg-stone-100 text-slate-700'
+                                        }`}
+                                    >
+                                        <option value="admin">Admin</option>
+                                        <option value="member">Member (Non-Admin)</option>
+                                    </select>
+                                )}
+
+                                <div className="flex items-center gap-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => startEdit(user)}
+                                        title="Edit pengguna / reset password"
+                                        className="rounded-full p-2 text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-700"
+                                    >
+                                        <Pencil className="h-4 w-4" />
+                                    </button>
+                                    {!isSelf && (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDelete(user)}
+                                            title="Hapus akun"
+                                            className="rounded-full p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+
+            {/* Daftar Pengguna Desktop */}
+            <div className="hidden overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-xs md:block">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
                         <thead className="border-b border-stone-200 bg-stone-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -285,7 +361,7 @@ export default function Index({ users }: UsersIndexProps) {
                 >
                     <form
                         onSubmit={handleEdit}
-                        className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl"
+                        className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
                     >
                         <div className="flex items-center justify-between">
                             <div>

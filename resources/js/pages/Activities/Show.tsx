@@ -39,7 +39,7 @@ export default function Show({ activity, relatedActivities }: ShowProps) {
     return (
         <PublicLayout transparentHeader>
             {/* Full-Bleed Article Hero */}
-            <section className="relative flex min-h-[420px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[480px]">
+            <section className="relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-stone-900 sm:min-h-[460px]">
                 <img
                     src={activity.cover_url ?? '/images/kkn/hero-desa.jpg'}
                     alt={activity.title}
@@ -47,7 +47,7 @@ export default function Show({ activity, relatedActivities }: ShowProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/95 via-stone-950/55 to-stone-950/45" />
 
-                <div className="relative z-10 mx-auto w-full max-w-4xl px-4 pt-28 pb-10 sm:px-6 sm:pt-36 sm:pb-12 lg:px-8">
+                <div className="relative z-10 mx-auto w-full max-w-4xl px-4 pt-24 pb-8 sm:px-6 sm:pt-36 sm:pb-12 lg:px-8">
                     <Link
                         href="/kegiatan"
                         prefetch
@@ -70,16 +70,16 @@ export default function Show({ activity, relatedActivities }: ShowProps) {
                         </span>
                     </div>
 
-                    <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl sm:leading-tight">
+                    <h1 className="mt-4 break-words text-2xl font-extrabold tracking-tight text-white sm:text-4xl sm:leading-tight">
                         {activity.title}
                     </h1>
                 </div>
             </section>
 
             {/* Article Narrative */}
-            <article className="bg-white py-12 sm:py-16">
+            <article className="bg-white py-10 sm:py-16">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+                    <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
                         <p className="max-w-2xl text-base font-medium leading-relaxed text-slate-700 sm:text-lg">
                             {activity.excerpt}
                         </p>
@@ -87,7 +87,7 @@ export default function Show({ activity, relatedActivities }: ShowProps) {
                         <button
                             type="button"
                             onClick={handleShare}
-                            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-slate-900 hover:text-slate-900"
+                            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-slate-900 hover:text-slate-900 sm:w-auto"
                         >
                             {copied ? (
                                 <>

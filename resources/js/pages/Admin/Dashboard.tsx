@@ -47,31 +47,31 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5">
+                    <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap">
                         <Link
                             href="/admin/activities/create"
-                            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-stone-950 shadow-sm transition hover:bg-emerald-50"
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-stone-950 shadow-sm transition hover:bg-emerald-50"
                         >
                             <Plus className="h-4 w-4" />
                             <span>Tambah Kegiatan</span>
                         </Link>
                         <Link
                             href="/admin/galleries"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
                         >
                             <Upload className="h-4 w-4 text-emerald-300" />
                             <span>Unggah Foto</span>
                         </Link>
                         <Link
                             href="/admin/users"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
                         >
                             <Users className="h-4 w-4 text-emerald-300" />
                             <span>Pengguna &amp; Role</span>
                         </Link>
                         <Link
                             href="/admin/settings"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
                         >
                             <Settings className="h-4 w-4" />
                             <span>Pengaturan</span>
@@ -149,7 +149,10 @@ export default function Dashboard({ summary, recentActivities, recentGalleries }
                     {recentActivities.length > 0 ? (
                         <div className="divide-y divide-stone-100">
                             {recentActivities.map((activity) => (
-                                <div key={activity.id} className="flex items-center justify-between gap-4 py-3.5">
+                                <div
+                                    key={activity.id}
+                                    className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                                >
                                     <div className="flex min-w-0 items-center gap-3.5">
                                         {activity.cover_url ? (
                                             <img
