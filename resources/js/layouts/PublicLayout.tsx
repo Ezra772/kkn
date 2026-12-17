@@ -10,10 +10,10 @@ interface PublicLayoutProps {
 }
 
 const navItems = [
-    { href: '/', label: 'Beranda' },
+    { href: '/kkn/', label: 'Beranda' },
     { href: '/kkn/kegiatan', label: 'Kegiatan' },
     { href: '/kkn/galeri', label: 'Galeri' },
-    { href: '/tentang', label: 'Tentang Kami' },
+    { href: '/kkn/tentang', label: 'Tentang Kami' },
 ];
 
 export default function PublicLayout({ children, transparentHeader = false }: PublicLayoutProps) {
@@ -39,7 +39,7 @@ export default function PublicLayout({ children, transparentHeader = false }: Pu
         <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-slate-900">
             <header className={headerClass}>
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
-                    <Link href="/" className="flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-85">
+                    <Link href="/kkn/" className="flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-85">
                         <span
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                                 transparentHeader

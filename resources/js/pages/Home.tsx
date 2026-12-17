@@ -301,7 +301,7 @@ export default function Home({ siteInfo, stats, recentActivities, featuredGaller
                             </p>
                             <div className="mt-6">
                                 <Link
-                                    href="/tentang"
+                                    href="/kkn/tentang"
                                     prefetch
                                     className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold tracking-wider text-slate-900 uppercase transition hover:bg-emerald-50"
                                 >

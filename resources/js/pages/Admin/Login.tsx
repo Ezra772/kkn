@@ -132,7 +132,7 @@ export default function Login() {
 
                     <div className="mt-6 text-center lg:text-left">
                         <Link
-                            href="/"
+                            href="/kkn/"
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-emerald-700"
                         >
                             <ArrowLeft className="h-4 w-4" />
